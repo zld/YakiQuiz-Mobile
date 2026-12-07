@@ -1,6 +1,6 @@
-# YakiQuiz Mobile — 全离线日语学习终端（Android & iOS）
+# YakiQuiz — 全离线日语学习终端（Android、iOS & macOS）
 
-> 一款 **零联网依赖、零广告、完全开源** 的 N5→N1 系统化日语学习应用，双端（Android APK & iOS IPA）100% 功能与界面一致。
+> 一款 **零联网依赖、零广告、完全开源** 的 N5→N1 系统化日语学习应用，Android、iOS 与 macOS 共用同一套学习内容与数据。
 
 ## 直接下载安装
 
@@ -35,7 +35,7 @@
 ```text
 YakiQuiz-Mobile/
 ├── android/                  # 安卓原生壳（Java + WebView + VOICEVOX JNI）与零 Gradle 构建脚本
-├── ios/                      # iOS 原生壳（Swift + WKWebView + VOICEVOX XCFramework + XcodeGen）
+├── ios/                      # iOS 与 macOS 原生壳（Swift + WKWebView + XcodeGen）
 ├── .github/workflows/        # GitHub Actions macos-26 自动编译未签名 iOS IPA 工作流
 ├── docs/                     # 矢量图标等设计素材
 ├── CREDITS.md                # 完整开源项目与语料许可鸣谢
@@ -57,6 +57,27 @@ YakiQuiz-Mobile/
 1. 准备 JDK 17 与 Android SDK Build-Tools 34 / Platform 34；
 2. 下载 [VOICEVOX Core 0.17.1 Android (`arm64-v8a`)](https://github.com/VOICEVOX/voicevox_core/releases/tag/0.17.1)，并用 [VOICEVOX/onnxruntime-builder](https://github.com/VOICEVOX/onnxruntime-builder) 出品的官方 `voicevox_onnxruntime-android-arm64-1.17.3` 替换其中的 `libvoicevox_onnxruntime.so`（原因：该官方构建原生支持 VOICEVOX `vv-bin` 的 `.vvm` 声库格式，且编译时不含任何 KleidiAI/SME2 指令，可避免 Android 17 / 骁龙 8 Elite Gen 2 上的 `SIGILL` 崩溃）；再将 `0.vvm` 与 `open_jtalk_dic_utf_8-1.11` 放入 `android/app/jniLibs/arm64-v8a/`、`android/app/libs/` 与 `android/app/assets/tts/`；
 3. 运行 `powershell -ExecutionPolicy Bypass -File android/build.ps1` 即可构建并签名。
+
+### 3. 编译 macOS `.app`
+macOS 13 或更新版本需要 Xcode 15+ 与 XcodeGen。桌面版使用系统已安装的日语语音，并将四个主要学习入口固定在左侧导航栏。
+
+```sh
+cd ios
+mkdir -p Resources/tts
+xcodegen generate
+xcodebuild \
+  -project YakiQuiz.xcodeproj \
+  -scheme YakiQuizMac \
+  -configuration Release \
+  -sdk macosx \
+  -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO \
+  ARCHS="arm64 x86_64" \
+  ONLY_ACTIVE_ARCH=NO \
+  build
+```
+
+构建产物位于 `ios/build/Build/Products/Release/YakiQuiz.app`。如果系统没有日语语音，请先在 macOS 系统设置中添加日语语音。
 
 ---
 

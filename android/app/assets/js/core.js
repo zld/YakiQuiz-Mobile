@@ -744,6 +744,7 @@
     if (kind === 'loading' && ttsNotice === 'failed') return;
     ttsNotice = kind;
     if (kind === 'failed') toast('离线语音初始化失败，请到「设置 → 诊断与崩溃日志」导出日志', 3200);
+    else if (kind === 'unavailable') toast('macOS 未检测到日语语音，请先在系统设置中添加日语语音', 3200);
     else toast('语音引擎准备中…', 1600);
   }
 
@@ -763,6 +764,10 @@
       try { ready = !!(bridge.ttsAvailable && bridge.ttsAvailable()); } catch (e) { ready = false; }
     }
     if (ready) { ttsNotice = ''; return; }
+    if (caps && caps.state === 'unavailable' && !caps.sysJa) {
+      showTtsNotice('unavailable');
+      return;
+    }
     if (!caps || caps.loading || caps.state === 'loading' || caps.state === 'idle') {
       showTtsNotice('loading');
       return;

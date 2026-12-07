@@ -1,5 +1,5 @@
 /* =========================================================================
-   YakiQuiz Android — Hypergryph Volt Yellow (鹰角 Volt) Study Design System
+   YakiQuiz shared app — Hypergryph Volt Yellow (鹰角 Volt) Study Design System
    - Strict 0px border-radius architectural geometry
    - Clean warm-paper surface hierarchy (#F4F4F2 / #ECECE8 / #FFFFFF / #E4E4DF)
    - Iconic Hypergryph Volt Yellow accent (#D4E100 light / #DCE846 dark)
@@ -6580,3 +6580,154 @@ body .wd-page { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 /* =========================================================================
    End of section 7.
    ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   macOS desktop layout
+   -------------------------------------------------------------------------
+   Keep the four primary study destinations visible in a persistent rail,
+   move the content into the remaining window, and leave immersive exercises
+   full-window. Smaller windows fall back to the shared touch layout.
+   ------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  html[data-platform="macos"] #topbar {
+    left: 188px;
+    height: 58px;
+    padding: 0 28px;
+  }
+
+  html[data-platform="macos"] #view {
+    max-width: none;
+    margin: 0 0 0 188px;
+    padding: 74px 0 34px;
+  }
+
+  html[data-platform="macos"] body:not(.immersive):not(.writing) #view {
+    padding-bottom: 34px;
+  }
+
+  html[data-platform="macos"] #view > .pad {
+    max-width: 1480px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 24px clamp(30px, 4vw, 68px) 48px;
+  }
+
+  html[data-platform="macos"] #thumb-nav.thumb-nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 45;
+    width: 188px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 24px 14px 18px;
+    border-top: 0;
+    border-right: 1px solid var(--line-strong);
+    background: var(--surface-bar-alpha);
+  }
+
+  html[data-platform="macos"] #thumb-nav::before {
+    content: "や";
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 0 24px 4px;
+    border: 1px solid var(--ink);
+    background: #000;
+    color: #fff;
+    font-family: var(--font-jp);
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  html[data-platform="macos"] #thumb-nav::after {
+    content: "YAKIQUIZ  /  N5—N1";
+    margin: auto 4px 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink3);
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+  }
+
+  html[data-platform="macos"] .tn-btn {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    justify-content: start;
+    flex: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-left: 2px solid transparent;
+    text-align: left;
+  }
+
+  html[data-platform="macos"] .tn-btn:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  html[data-platform="macos"] .tn-btn.on {
+    border-left-color: var(--hg-volt);
+    border-top: 0;
+    background: var(--pink-l);
+  }
+
+  html[data-platform="macos"] .tn-code {
+    margin: 0;
+    text-align: left;
+  }
+
+  html[data-platform="macos"] .tn-label {
+    min-width: 0;
+    text-align: left;
+  }
+
+  html[data-platform="macos"] .tn-badge {
+    top: 5px;
+    right: 8px;
+  }
+
+  html[data-platform="macos"] .tb-menu,
+  html[data-platform="macos"] .tb-guide {
+    height: 36px;
+  }
+
+  html[data-platform="macos"] .quiz-top,
+  html[data-platform="macos"] .quiz-body,
+  html[data-platform="macos"] .review-list,
+  html[data-platform="macos"] .result-top,
+  html[data-platform="macos"] .quiz-foot,
+  html[data-platform="macos"] .result-foot {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  html[data-platform="macos"] .sheet {
+    max-width: 760px;
+  }
+
+  html[data-platform="macos"] body.immersive #topbar,
+  html[data-platform="macos"] body.immersive #thumb-nav {
+    display: none !important;
+  }
+
+  html[data-platform="macos"] body.immersive #view {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  html[data-platform="macos"] button:focus-visible,
+  html[data-platform="macos"] a:focus-visible,
+  html[data-platform="macos"] [tabindex]:focus-visible {
+    outline: 2px solid var(--outline);
+    outline-offset: 2px;
+  }
+}

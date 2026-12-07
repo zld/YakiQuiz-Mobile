@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.yakiquiz
   deploymentTarget:
     iOS: "14.0"
+    macOS: "13.0"
   xcodeVersion: "15.0"
 
 targets:
@@ -48,3 +49,31 @@ targets:
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/Frameworks"
+
+  YakiQuizMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: MacOS
+        excludes:
+          - Info.plist
+      - path: Resources/assets
+        type: folder
+    dependencies:
+      - sdk: WebKit.framework
+      - sdk: AVFoundation.framework
+      - sdk: AppKit.framework
+    settings:
+      base:
+        INFOPLIST_FILE: MacOS/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.yakiquiz.app.macos
+        PRODUCT_NAME: YakiQuiz
+        MARKETING_VERSION: "3.0.8"
+        CURRENT_PROJECT_VERSION: "29"
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
